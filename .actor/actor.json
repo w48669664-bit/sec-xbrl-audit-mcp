@@ -1,0 +1,17 @@
+{
+  "actorSpecification": 1,
+  "name": "sec-xbrl-audit-mcp",
+  "title": "SEC EDGAR XBRL + CrossFoot Audit MCP",
+  "description": "Deterministic SEC EDGAR CompanyFacts XBRL extraction, three-statement accounting reconciliation, period restatement/anomaly detection, and fail-closed provenance verification for AI Agents (MCP + Apify Pay-Per-Event).",
+  "version": "1.0",
+  "meta": {
+    "templateId": "python-mcp-standby"
+  },
+  "usesStandbyMode": true,
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "dockerfile": "../Dockerfile"
+}

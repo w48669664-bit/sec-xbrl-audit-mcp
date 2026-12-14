@@ -1,0 +1,27 @@
+{
+  "actor-start": {
+    "eventTitle": "Actor Start",
+    "eventDescription": "Charged once per batch Actor run initialization (not charged per Standby MCP tool call).",
+    "eventPriceUsd": 0.002
+  },
+  "company-facts-fetch": {
+    "eventTitle": "Company Facts Fetch",
+    "eventDescription": "Structured SEC EDGAR US-GAAP CompanyFacts extraction with accession, filing, and period provenance.",
+    "eventPriceUsd": 0.005
+  },
+  "filing-reconcile": {
+    "eventTitle": "Three-Statement Filing Reconcile",
+    "eventDescription": "Deterministic SEC XBRL Balance Sheet, Income Statement, and Cash Flow reconciliation using CrossFoot Decimal math.",
+    "eventPriceUsd": 0.015
+  },
+  "anomaly-scan": {
+    "eventTitle": "Period Diff & Restatement Scan",
+    "eventDescription": "Sequential filing comparison flagging restated periods, large period-over-period swings, and missing required tags.",
+    "eventPriceUsd": 0.010
+  },
+  "provenance-audit": {
+    "eventTitle": "Fail-Closed XBRL Provenance Audit",
+    "eventDescription": "Exact Decimal verification of LLM-extracted financial claims against ground-truth SEC XBRL tags, accession numbers, and period dates.",
+    "eventPriceUsd": 0.010
+  }
+}

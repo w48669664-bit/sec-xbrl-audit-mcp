@@ -1,0 +1,85 @@
+{
+  "title": "SEC EDGAR XBRL + CrossFoot Audit MCP Input",
+  "description": "Fetch or supply SEC EDGAR CompanyFacts XBRL data, reconcile three financial statements with exact Decimal math, detect restated periods and QoQ/YoY swings, or audit LLM-extracted claims against official XBRL tags.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "mode": {
+      "title": "Audit Tool Mode",
+      "type": "string",
+      "description": "Choose which deterministic SEC XBRL audit tool to execute.",
+      "enum": [
+        "get_company_facts",
+        "three_statement_reconcile",
+        "period_diff_anomalies",
+        "provenance_audit"
+      ],
+      "default": "three_statement_reconcile",
+      "editor": "select"
+    },
+    "cik": {
+      "title": "SEC CIK",
+      "type": "string",
+      "description": "10-digit or unpadded SEC Central Index Key (e.g. '0000320193').",
+      "editor": "textfield"
+    },
+    "ticker": {
+      "title": "Ticker Symbol",
+      "type": "string",
+      "description": "Optional US ticker symbol (used when fetching live via SEC ticker map).",
+      "editor": "textfield"
+    },
+    "userAgent": {
+      "title": "SEC Fair-Access User-Agent",
+      "type": "string",
+      "description": "Required by data.sec.gov for live fetches (e.g. 'AppName/1.0 (contact@domain.com)'). Alternatively set SEC_USER_AGENT env var. Never hardcoded.",
+      "editor": "textfield"
+    },
+    "form": {
+      "title": "Filing Form",
+      "type": "string",
+      "description": "Target SEC form filter (e.g. '10-K' or '10-Q').",
+      "default": "10-K",
+      "editor": "textfield"
+    },
+    "accn": {
+      "title": "Target Accession Number",
+      "type": "string",
+      "description": "Optional SEC accession number (e.g. '0000320193-26-000026') to pin a specific filing.",
+      "editor": "textfield"
+    },
+    "concepts": {
+      "title": "US-GAAP Concepts",
+      "type": "array",
+      "description": "Optional list of US-GAAP concept tags to extract (for get_company_facts / period_diff_anomalies).",
+      "editor": "json"
+    },
+    "tolerance": {
+      "title": "Rounding Tolerance (USD)",
+      "type": "number",
+      "description": "Maximum allowed rounding discrepancy in USD (default: 1.0).",
+      "default": 1.0,
+      "minimum": 0
+    },
+    "thresholdPct": {
+      "title": "Anomaly Swing Threshold (%)",
+      "type": "number",
+      "description": "Percentage change threshold for flagging period-over-period anomalies (default: 50.0).",
+      "default": 50.0,
+      "minimum": 0
+    },
+    "companyFacts": {
+      "title": "Offline CompanyFacts Payload",
+      "type": "object",
+      "description": "Optional pre-fetched SEC CompanyFacts JSON object for offline / zero-network auditing.",
+      "editor": "json"
+    },
+    "claims": {
+      "title": "Extracted Financial Claims",
+      "type": "array",
+      "description": "List of LLM-extracted claim objects ({tag, value, unit, accn, end, label}) to verify against XBRL facts (provenance_audit).",
+      "editor": "json"
+    }
+  },
+  "required": ["mode"]
+}

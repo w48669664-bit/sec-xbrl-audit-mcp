@@ -1,0 +1,19 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "SEC EDGAR XBRL + CrossFoot Audit MCP Output",
+  "description": "Structured SEC XBRL facts, three-statement reconciliation verdicts, period restatement/anomaly scans, and fail-closed provenance audit reports.",
+  "properties": {
+    "verdictReport": {
+      "type": "string",
+      "title": "Audit Report (Key-Value OUTPUT)",
+      "description": "Latest structured JSON audit report stored under the OUTPUT record.",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/OUTPUT"
+    },
+    "datasetItems": {
+      "type": "string",
+      "title": "Audit Results Dataset",
+      "description": "Structured SEC XBRL audit records stored in the default dataset.",
+      "template": "{{links.apiDefaultDatasetUrl}}/items?format=json"
+    }
+  }
+}

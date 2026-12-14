@@ -1,0 +1,28 @@
+{
+  "actorSpecification": 1,
+  "fields": {},
+  "views": {
+    "overview": {
+      "title": "Verification Audit Overview",
+      "transformation": {
+        "fields": [
+          "mode",
+          "verdict",
+          "checksPassed",
+          "checksFailed",
+          "summary"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "mode": { "label": "Tool Mode", "format": "text" },
+          "verdict": { "label": "Verdict", "format": "text" },
+          "checksPassed": { "label": "Passed", "format": "number" },
+          "checksFailed": { "label": "Failed", "format": "number" },
+          "summary": { "label": "Audit Summary", "format": "text" }
+        }
+      }
+    }
+  }
+}
